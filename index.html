@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoomVibe – Loom for VIBE FM</title>
+<meta name="description" content="LoomVibe: Loom's 5-track groovebox firmware for the VIBE FM SDK. Run it in the official VIBE FM Playground.">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --bg:#0B0D12; --panel:#141A26; --panel2:#1C2333; --line:#24314A; --fg:#E6EAF2; --dim:#8A93A6; --muted:#5B6577;
+          --accent:#FF6A1A; --blue:#3FA9F5; --green:#6EE7A8; --yellow:#F5C93F; --pink:#FF5A8A; --violet:#B38CFF; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.5; }
+  body { background-image: radial-gradient(1200px 500px at 50% -200px, rgba(255,106,26,.16), transparent 65%); }
+  .wrap { max-width: 980px; margin:0 auto; padding: 34px 22px 56px; }
+  header { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  header img { width: 128px; height:72px; border-radius:14px; box-shadow:0 10px 34px rgba(0,0,0,.45), 0 0 0 1px var(--line); }
+  h1 { margin:0; font-size: clamp(30px, 5vw, 46px); letter-spacing:.02em; font-weight:800; }
+  h1 span { color: var(--accent); }
+  .sub { margin:4px 0 0; color:var(--dim); font-size:16px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .badge { font-size:12px; color:var(--dim); border:1px solid var(--line); background:rgba(20,26,38,.7); padding:3px 9px; border-radius:999px; }
+  .grid { display:grid; grid-template-columns: 1.05fr .95fr; gap:18px; margin-top:28px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:linear-gradient(180deg, rgba(20,26,38,.94), rgba(14,18,28,.94)); border:1px solid var(--line); border-radius:18px; padding:20px 20px 18px; box-shadow:0 14px 44px rgba(0,0,0,.28); }
+  h2 { margin:0 0 12px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin: 6px 0 16px; }
+  a.btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; font-size:15px; padding:11px 16px; border-radius:12px; border:1px solid transparent; transition: transform .08s ease, background .15s ease; }
+  a.btn:hover { transform: translateY(-1px); }
+  a.btn.primary { background:var(--accent); color:#111214; box-shadow:0 8px 26px rgba(255,106,26,.32); }
+  a.btn.primary:hover { background:#ff7d36; }
+  a.btn.ghost { background:var(--panel2); color:var(--fg); border-color:var(--line); }
+  a.btn.ghost:hover { border-color:var(--accent); }
+  ol.steps { margin:0; padding-left:22px; }
+  ol.steps li { margin:8px 0; color:var(--fg); }
+  ol.steps b { color:var(--accent); }
+  code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:13px; }
+  code { background:#0f141f; border:1px solid var(--line); padding:2px 6px; border-radius:6px; color:#cfd7e6; }
+  kbd { background:var(--panel2); border:1px solid var(--line); border-bottom-width:2px; padding:1px 6px; border-radius:5px; color:var(--fg); }
+  .note { margin-top:14px; padding:11px 13px; border-radius:11px; background:rgba(63,169,245,.08); border:1px solid rgba(63,169,245,.25); color:#B9C6DB; font-size:13.5px; }
+  .warn { background:rgba(245,201,63,.07); border-color:rgba(245,201,63,.24); color:#D7C99C; }
+  .feat { display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:6px; }
+  @media (max-width: 520px) { .feat { grid-template-columns: 1fr; } }
+  .feat div { background:rgba(11,13,18,.5); border:1px solid var(--line); border-radius:11px; padding:11px 12px; }
+  .feat b { display:block; font-size:13.5px; margin-bottom:2px; }
+  .feat span { font-size:12.5px; color:var(--dim); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; vertical-align:1px; }
+  .links { display:flex; gap:14px; flex-wrap:wrap; margin-top:20px; font-size:14px; }
+  .links a { color:var(--blue); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  footer { margin-top:26px; color:var(--muted); font-size:12.5px; }
+  footer a { color:var(--dim); }
+  pre { margin:10px 0 0; padding:12px 13px; background:#0f141f; border:1px solid var(--line); border-radius:11px; overflow:auto; color:#cfd7e6; font-size:12.5px; line-height:1.55; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.05em; padding:2px 8px; border-radius:999px; background:rgba(110,231,168,.14); color:var(--green); border:1px solid rgba(110,231,168,.3); vertical-align:2px; margin-left:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="LoomVibe icon">
+    <div>
+      <h1>LOOM<span>VIBE</span> <span class="pill">v1.1</span></h1>
+      <p class="sub">Loom's 5-track groovebox, adapted to the VIBE FM SDK — play it in your browser.</p>
+      <div class="badges">
+        <span class="badge">14 engines</span><span class="badge">64-step sequencer</span><span class="badge">chord pads</span>
+        <span class="badge">FM-1-style FX pages</span><span class="badge">touch + FOCUS</span><span class="badge">GPL-3.0-only</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Play in Chrome</h2>
+      <div class="actions">
+        <a class="btn primary" href="https://play.thefirmwarehub.com/" target="_blank" rel="noopener">Open VIBE FM Playground ↗</a>
+        <a class="btn ghost" href="loomvibe.wasm" download>Download loomvibe.wasm</a>
+        <a class="btn ghost" href="loomvibe.zip" download>Download .zip</a>
+      </div>
+      <ol class="steps">
+        <li><b>Download</b> <code>loomvibe.wasm</code> above.</li>
+        <li><b>Open</b> the official <a href="https://play.thefirmwarehub.com/" target="_blank" rel="noopener" style="color:var(--blue)">VIBE FM Playground</a>.</li>
+        <li><b>Drop</b> the <code>.wasm</code> file onto the device. Click or tap once so Chrome enables sound.</li>
+        <li><b>Press PLAY</b> for the demo groove, or tap the pads for chords. <kbd>HOME</kbd> shows every control on the current page.</li>
+      </ol>
+      <div class="note warn">
+        Why not an emulator on this page? The VIBE FM emulator/Playground is the official host and its licence does not allow
+        redistributing or hosting it. This GitHub Page hosts only LoomVibe's own firmware files and these launch links;
+        the firmware itself runs in the official Playground, in VIBE FM VST, and on VIBE hardware.
+      </div>
+      <div class="note">
+        <b>Using the local SDK emulator?</b> Restart it after rebuilding — <code>python3 tools/emulator.py</code> copies new
+        <code>build/*.wasm</code> files into its list only at startup — then refresh Chrome. A plain refresh of an already-running
+        local emulator will keep showing the old firmware list.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>What's inside</h2>
+      <div class="feat">
+        <div><b><i class="dot" style="background:var(--blue)"></i>5 tracks + DRUM</b><span>Four melodic tracks, dedicated 8-lane drum kit, 8 shared voices.</span></div>
+        <div><b><i class="dot" style="background:var(--violet)"></i>14 engines</b><span>Subtract, FM6, Phase, Lofi, Wavetable, Sample, Slice, Scrub, Grain, Voice, Wheel, Phys, Noise, Drum.</span></div>
+        <div><b><i class="dot" style="background:var(--yellow)"></i>Chord pads</b><span>Pads 1–8 play progression chords 1–8, pads 9–16 strum them; SHIFT + pad plays single notes.</span></div>
+        <div><b><i class="dot" style="background:var(--green)"></i>FM-1 FX family</b><span>FX sends, Slicer, Insert, Insert 2, Tape delay, Reverb, Chorus, Sidechain.</span></div>
+        <div><b><i class="dot" style="background:var(--pink)"></i>Sequencer</b><span>64 steps, chance/ratchet/velocity/nudge, drum grid, 13 factory patterns, live REC arming.</span></div>
+        <div><b><i class="dot" style="background:var(--accent)"></i>Touch + FOCUS</b><span>Tappable tabs, chips, tracks, steps, mixer rows; tap a value column or use DATA + ENTER.</span></div>
+      </div>
+      <div class="links">
+        <a href="https://github.com/Co-oscillator/LoomVibe" target="_blank" rel="noopener">GitHub repository</a>
+        <a href="https://github.com/Co-oscillator/LoomVibe/blob/main/loomvibe/README.md" target="_blank" rel="noopener">Controls & build guide</a>
+        <a href="https://github.com/Vibe-FM-SDK/vibe-fm-sdk" target="_blank" rel="noopener">VIBE FM SDK</a>
+      </div>
+      <pre># Build from source (needs Zig 0.13.0 + the VIBE FM SDK)
+sh tools/build.sh /path/to/LoomVibe/loomvibe
+node tools/vibe-check.mjs build/loomvibe.wasm
+python3 tools/emulator.py     # restart this after rebuilding</pre>
+    </section>
+  </div>
+
+  <footer>
+    LoomVibe is GPL-3.0-only, built from Loom FM-1 / Felucca (GPL-3.0-only) with the VIBE FM SDK (Apache-2.0).
+    "VIBE FM" is a trademark of its owner; this is <em>built with the VIBE FM SDK</em> and is not affiliated with or endorsed by it.
+  </footer>
+</div>
+</body>
+</html>
