@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoomVibe – Loom for VIBE FM</title>
-<meta name="description" content="LoomVibe: Loom's 8-track groovebox firmware for the VIBE FM SDK (left rail + top cards, multi-lane arp, unified sampler, pad-mirror LIVE FX, PATCH macros, 14 engines). Run it in the official VIBE FM Playground.">
+<meta name="description" content="LoomVibe: Loom's 8-track freely-assignable groovebox firmware for the VIBE FM SDK (bypass, grain cloud + modulation, left rail + top cards, multi-lane arp, unified sampler, pad-mirror LIVE FX, PATCH macros, 14 engines).">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -62,10 +62,10 @@
   <header>
     <img src="icon.png" alt="LoomVibe icon">
     <div>
-      <h1>LOOM<span>VIBE</span> <span class="pill">v1.5</span></h1>
+      <h1>LOOM<span>VIBE</span> <span class="pill">v1.6</span></h1>
       <p class="sub">Loom's 8-track groovebox, adapted to the VIBE FM SDK — play it in your browser.</p>
       <div class="badges">
-        <span class="badge">8 tracks</span><span class="badge">14 engines</span><span class="badge">unified sampler</span><span class="badge">multi-lane arp</span><span class="badge">PATCH macros</span><span class="badge">LIVE FX pads</span><span class="badge">64-step sequencer</span><span class="badge">chord pads</span>
+        <span class="badge">8 free tracks</span><span class="badge">14 engines</span><span class="badge">bypass</span><span class="badge">grain cloud</span><span class="badge">FX modulation</span><span class="badge">unified sampler</span><span class="badge">multi-lane arp</span><span class="badge">PATCH macros</span><span class="badge">LIVE FX pads</span>
         <span class="badge">FM-1-style FX pages</span><span class="badge">touch + FOCUS</span><span class="badge">GPL-3.0-only</span>
       </div>
     </div>
@@ -100,14 +100,14 @@
     <section class="card">
       <h2>What's inside</h2>
       <div class="feat">
-        <div><b><i class="dot" style="background:var(--blue)"></i>Left rail + top cards</b><span>8 section buttons and 8 engine-coloured track buttons with dropdown arrows live on the left border; encoder cards sit at the top near the hardware knobs; enlarged 410 × 218 visual cell.</span></div>
-        <div><b><i class="dot" style="background:var(--violet)"></i>TRACK modal &amp; LONG-PRESS</b><span>Tap a track arrow for VOL / PAN / ENGINE / MUTE / SOLO. Hold K1–K6 or F keys for ENV SYNC, LFO sync, ARP CHORD, LIVE FX pads, patterns, engine and load.</span></div>
+        <div><b><i class="dot" style="background:var(--blue)"></i>8 freely assignable tracks</b><span>Every track 1–8 can load any of the 14 engines, including DRUM — no fixed drum track. Engine memory, sidechain triggers, macros and the 16-voice budget cover all tracks; numbers stay engine-coloured.</span></div>
+        <div><b><i class="dot" style="background:var(--violet)"></i>Track BYPASS</b><span>TRACK modal BYPASS completely turns a track off: greyed in rail/mixer/start, voices/inserts/sends/seq/arp skipped to free CPU and voices. Saved with state v6.</span></div>
+        <div><b><i class="dot" style="background:var(--accent)"></i>GRAIN CLOUD + modulation</b><span>New performance FX scatters the master into up to 24 panned micro-pitched grains; motion LFO, pad velocity and MIDI aftertouch modulate filter cutoff, grain number/scatter and flanger/phaser sweep rate.</span></div>
+        <div><b><i class="dot" style="background:var(--pink)"></i>Black &amp; neon theme</b><span>Near-black backgrounds and saturated Loom Android-style neon engine/section colours throughout the face, rail, cards, mixers and FX visuals.</span></div>
         <div><b><i class="dot" style="background:var(--green)"></i>Unified SAMPLER</b><span>SAMPLE engine covers ONE/SUS/LOOP/REV/PING/CHOPS/1CHOP/LCHOP/SCRUB with draggable trim/slice/scrub handles, pinch zoom, heavy scrub physics, slice pads and keyboard pitch.</span></div>
-        <div><b><i class="dot" style="background:var(--accent)"></i>Multi-lane ARP</b><span>7-lane × 16-step grid (+3 +2 +1 Rt -1 -2 -3) with empty steps and stacked notes; A = STRUM, B = PROB; chord progression generator on the secondary CHORD page.</span></div>
-        <div><b><i class="dot" style="background:var(--pink)"></i>PATCH, MIX &amp; LIVE FX</b><span>Direct PCH rail button, two-page MIX (LEVELS / FX LEVELS), and a 4 × 4 LIVE FX pad modal mirroring the 16 hardware pads for FX latches and track mutes.</span></div>
-        <div><b><i class="dot" style="background:var(--yellow)"></i>14 engines &amp; FM-1 FX family</b><span>8 tracks (7 + DRM), 14 engines, FX sends/Slicer/Insert/Tape delay/Reverb/Chorus/Sidechain with FM-1 cave, singing faces and bouncing delay visuals.</span></div>
-        <div><b><i class="dot" style="background:var(--green)"></i>Sequencer &amp; chord pads</b><span>64-step patterns, drum grid, 13 factory patterns, live REC, 8 PATCH macros × 3 destinations, chord pads 1–8 / strummed 9–16, state v5 with v2/v3/v4 migration.</span></div>
-        <div><b><i class="dot" style="background:var(--blue)"></i>Touch + FOCUS</b><span>Rail, modals, waveform handles, pinch zoom, cards, mixer/FX rows, ARP cells and PATCH fields are all tappable and reachable with DATA + ENTER.</span></div>
+        <div><b><i class="dot" style="background:var(--yellow)"></i>Multi-lane ARP &amp; PATCH</b><span>7-lane × 16-step grid (+3 +2 +1 Rt -1 -2 -3), stacked notes, A = STRUM / B = PROB, secondary CHORD progression page; PCH rail button opens 8 macros × 3 destinations.</span></div>
+        <div><b><i class="dot" style="background:var(--green)"></i>LIVE FX pad modal &amp; MIX</b><span>4 × 4 modal mirrors the 16 pads: pads 1–15 FX incl. GRAIN, pad 16 bank, OFF resets; mute bank pads 1–8. Two-page MIX (LEVELS / FX LEVELS) and top cards near the knobs.</span></div>
+        <div><b><i class="dot" style="background:var(--blue)"></i>Touch + FOCUS</b><span>Left rail, track arrows, waveform handles, pinch zoom, cards, modals, mixer/FX rows, ARP cells and PATCH fields are all tappable and reachable with DATA + ENTER; state v6 migrates v2–v5 saves.</span></div>
       </div>
       <div class="links">
         <a href="https://github.com/Co-oscillator/LoomVibe" target="_blank" rel="noopener">GitHub repository</a>
